@@ -1,16 +1,88 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+# 🚛 Smart Garbage Can Collector System
 
-## React Compiler
+This module is designed for **Waste Management Employees** who handle garbage collection in assigned urban routes.  
+It connects IoT sensor data with the central Smart Waste Management System to improve efficiency and monitoring.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🚀 Tech Stack
+- **Backend:** Spring Boot (Java)
+- **Frontend (optional):** React Native / Android App
+- **Database:** MySQL
+- **API Integration:** REST (via Spring Boot)
+- **Hardware:** IoT Sensors (for bin status & weight)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 👷 Role – Waste Management Employee
+
+### Responsibilities
+- Collect garbage data from smart bins.
+- Confirm successful waste collection.
+- Update bin status and send readings.
+- Handle exceptions like overflow or read failures.
+
+---
+
+## ⚙️ Core Functionalities
+
+### 📡 Sensor Reading
+- **Get Bin Sensor Data**
+  - `GET /waste/sensor-reading/{binId}`
+  - Reads weight, timestamp, and bin status.
+  - Example: `{ "weight": 20.0, "binStatus": "F" }`
+
+### 🧺 Waste Collection
+- **Confirm Waste Collection**
+  - `POST /waste/collect`
+  - Marks a bin as collected after deducting coins.
+  - Request:
+    ```json
+    {
+      "binId": "2",
+      "wasteType": "PLASTIC"
+    }
+    ```
+  - Response:
+    ```json
+    {
+      "message": "Collection successful",
+      "content": {
+        "collectionId": "UUID",
+        "wasteType": "PLASTIC",
+        "quantity": 20.0
+      }
+    }
+    ```
+
+---
+
+## 🧭 Workflow
+
+1. Worker logs in and views **assigned route**.
+2. Selects **Next Stop** → Scans the bin or reads the sensor.
+3. App retrieves **sensor data (weight, type, status)**.
+4. Worker confirms and submits **collection event**.
+5. App syncs data to the central system and marks the bin as **collected**.
+
+---
+
+## ⚠️ Exception Handling
+- **Sensor Read Fail** → Manual entry allowed.
+- **Overflow Detected** → Capture image and mark exception.
+- **Offline Mode** → Queue data and sync later.
+
+---
+
+## 🧾 API Summary
+| Function | Method | Endpoint | Access |
+|-----------|--------|-----------|--------|
+| Get Bin Reading | GET | `/waste/sensor-reading/{binId}` | Employee |
+| Collect Waste | POST | `/waste/collect` | Employee |
+
+---
+
+
